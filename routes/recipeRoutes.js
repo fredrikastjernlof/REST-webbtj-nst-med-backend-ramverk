@@ -1,4 +1,5 @@
 const recipeController = require('../controllers/recipeController');
+const recipeValidator = require('../validations/recipeValidator');
 
 module.exports = (server) => {
     server.route([
@@ -6,6 +7,11 @@ module.exports = (server) => {
             method: 'POST',
             path: '/recipes',
             handler: recipeController.createRecipe,
+            options: {
+                validate: {
+                    payload: recipeValidator,
+                },
+            },
         },
         {
             method: 'GET',
