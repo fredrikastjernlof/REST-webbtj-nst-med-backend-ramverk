@@ -20,6 +20,9 @@ const init = async () => {
         process.exit(1);
     }
 
+    // Register routes
+    require('./routes/recipeRoutes')(server);
+
     // Start server
     await server.start();
     console.log('Server running on %s', server.info.uri);
