@@ -15,6 +15,18 @@ const recipeValidation = Joi.object({
     ).min(1).required()
 });
 
+// Define the validation schema for updating a recipe
+const updateRecipeValidation = recipeValidation.
+    fork(
+        ['name', 'cookTime', 'instructions', 'ingredients'],
+        schema => schema.optional()
+    )
+    .keys({
+        tested: Joi.boolean().optional()
+    });
+
+// Export the validation schemas
 module.exports = {
-    recipeValidation
+    recipeValidation,
+    updateRecipeValidation
 };

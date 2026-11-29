@@ -9,7 +9,7 @@ module.exports = (server) => {
             handler: recipeController.createRecipe,
             options: {
                 validate: {
-                    payload: recipeValidator,
+                    payload: recipeValidator.recipeValidation
                 },
             },
         },
@@ -27,6 +27,11 @@ module.exports = (server) => {
             method: 'PUT',
             path: '/recipes/{id}',
             handler: recipeController.updateRecipeById,
+            options: {
+                validate: {
+                    payload: recipeValidator.updateRecipeValidation,
+                },
+            },
         },
         {
             method: 'DELETE',
