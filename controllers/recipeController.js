@@ -44,7 +44,11 @@ exports.getRecipeById = async (request, h) => {
 // Update a recipe by ID
 exports.updateRecipeById = async (request, h) => {
     try {
-        const recipe = await Recipe.findByIdAndUpdate(request.params.id, request.payload, { new: true, runValidators: true });
+        const recipe = await Recipe.findByIdAndUpdate(
+            request.params.id,
+            request.payload,
+            { returnDocument: 'after', runValidators: true }
+        );
         if (!recipe) {
             return h.response({ error: 'Recipe not found' }).code(404);
         }
