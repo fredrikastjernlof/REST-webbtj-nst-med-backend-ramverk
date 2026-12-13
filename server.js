@@ -6,7 +6,12 @@ require('dotenv').config();
 const init = async () => {
     const server = Hapi.server({
         port: process.env.PORT || 3000,
-        host: process.env.HOST || 'localhost'
+        host: process.env.HOST || 'localhost',
+        routes: {
+            cors: {
+                origin: ['http://localhost:5173'], 
+            },
+        },
     });
 
     // Connect to MongoDB
